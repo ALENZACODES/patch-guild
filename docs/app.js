@@ -4,6 +4,10 @@ import { localBrief } from "./brief.js";
 const BRIEF_URL = "https://patch-guild-brief.onrender.com/api/brief";
 const params = new URLSearchParams(location.search);
 const SPEED = Number(params.get("speed") || 1);
+// Film mode: a virtual clock so a recorder can step the game one frame at a time.
+const FILM = params.get("film") === "1";
+let vt = 0;
+if (FILM) { performance.now = () => vt; }
 
 // ---------------- DOM ----------------
 const $ = (s) => document.querySelector(s);
@@ -320,9 +324,10 @@ function frame(t) {
   }
   ctx.restore();
   $("#h-tools").textContent = hud.tools; $("#h-found").textContent = hud.found; $("#h-slain").textContent = hud.slain; $("#h-round").textContent = hud.round;
-  requestAnimationFrame(frame);
+  if (!FILM) requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+if (FILM) { window.__step = (ms) => { vt += ms; frame(vt); return queue.length; }; window.__idle = () => !running && !queue.length; }
+else requestAnimationFrame(frame);
 
 // ---------------- running a raid ----------------
 async function replayFetch(name) {
