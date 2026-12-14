@@ -1,0 +1,16 @@
+{
+  "name": "shop-api",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "4.16.0",
+    "lodash": "4.17.4",
+    "axios": "0.18.0",
+    "jsonwebtoken": "8.0.0",
+    "minimist": "1.2.0",
+    "moment": "2.19.0",
+    "node-fetch": "2.6.0"
+  },
+  "devDependencies": {
+    "handlebars": "4.0.11"
+  }
+}

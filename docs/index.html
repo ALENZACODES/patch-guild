@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch Guild: five agents raid your dependency vulnerabilities</title>
+<meta name="description" content="Paste a package.json or requirements.txt. Five agents find known vulnerabilities in OSV, plan the smallest safe upgrades, forge the patch and verify it.">
+<meta property="og:image" content="https://alenzacodes.github.io/patch-guild/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><span class="shield"></span><b>PATCH</b> GUILD</div>
+  <div class="tag">Five agents. Real advisories. One verified patch.</div>
+  <a class="gh" href="https://github.com/ALENZACODES/patch-guild" target="_blank" rel="noopener">Source on GitHub</a>
+</header>
+<main>
+  <section class="stage">
+    <canvas id="arena" width="960" height="540"></canvas>
+    <div class="hud">
+      <div><span id="h-tools">0</span><small>tool calls</small></div>
+      <div><span id="h-found">0</span><small>advisories found</small></div>
+      <div><span id="h-slain">0</span><small>closed</small></div>
+      <div><span id="h-round">0</span><small>verify rounds</small></div>
+    </div>
+  </section>
+  <aside class="quest">
+    <h2>Choose a quest</h2>
+    <div class="tabs" id="srcTabs">
+      <button data-src="npm" class="on">Demo: Node shop API</button>
+      <button data-src="pypi">Demo: Python clinic app</button>
+      <button data-src="paste">Paste a manifest</button>
+      <button data-src="repo">Public GitHub repo</button>
+    </div>
+    <textarea id="manifest" spellcheck="false"></textarea>
+    <input id="repo" placeholder="https://github.com/owner/repo" hidden>
+    <label class="mode"><input type="checkbox" id="live" checked> Live tools (registry and OSV calls from your browser)</label>
+    <button id="go" class="go">START RAID</button>
+    <p class="fine">Replay mode plays recorded responses from the same APIs, so the demo works offline. Your manifest never leaves your browser except as package names and versions sent to the public registries and OSV.</p>
+    <div class="party" id="party"></div>
+  </aside>
+</main>
+<section class="lower">
+  <div class="log"><h3>Quest log</h3><ol id="log"></ol></div>
+  <div class="loot">
+    <div class="tabs" id="lootTabs">
+      <button data-p="findings" class="on">Findings</button>
+      <button data-p="plan">Upgrade plan</button>
+      <button data-p="patch">Patched manifest</button>
+      <button data-p="pr">Pull request</button>
+      <button data-p="brief">Briefing</button>
+    </div>
+    <div id="loot" class="pane"><p class="empty">Start a raid to collect loot.</p></div>
+  </div>
+</section>
+<footer>MIT licence. Data from <a href="https://osv.dev" target="_blank" rel="noopener">OSV.dev</a>, the npm registry and PyPI. Art and code by John K.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
