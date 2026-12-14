@@ -40,6 +40,7 @@ textarea{height:190px;resize:vertical}
 .log li.tool{color:#8f86c0}
 .pane{max-height:340px;overflow:auto}
 .empty{color:var(--dim)}
+.pane a{color:var(--cyan)}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #2a2060;vertical-align:top}
 th{color:var(--cyan);font-weight:600}

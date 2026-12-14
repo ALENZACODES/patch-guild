@@ -49,10 +49,10 @@ const SEV_SIZE = { CRITICAL: 1.35, HIGH: 1.15, MODERATE: 1, LOW: 0.85, UNRATED: 
 
 function spawnBoss(pkg, list, i) {
   const slot = monsters.length, cols = 3;
-  const x = 630 + (slot % cols) * 112 + (Math.floor(slot / cols) % 2) * 36;
-  const y = 265 + Math.floor(slot / cols) * 88;
+  const x = 625 + (slot % cols) * 118 + (Math.floor(slot / cols) % 2) * 30;
+  const y = 262 + Math.floor(slot / cols) * 100;
   const worst = list.reduce((w, f) => (SEV_ORDER.indexOf(f.sev) < SEV_ORDER.indexOf(w) ? f.sev : w), "UNRATED");
-  monsters.push({ pkg, f: { sev: worst }, n: list.length, max: list.length, x, y, vy: -6, dropY: -60 - Math.random() * 160, born: performance.now() + i * 140, dead: false, dieAt: 0, wob: Math.random() * 6, hit: 0 });
+  monsters.push({ pkg, ids: new Set(list.map((f) => f.id)), f: { sev: worst }, n: list.length, max: list.length, x, y, vy: -6, dropY: -60 - Math.random() * 160, born: performance.now() + i * 140, dead: false, dieAt: 0, wob: Math.random() * 6, hit: 0 });
 }
 const SEV_ORDER = ["CRITICAL", "HIGH", "MODERATE", "LOW", "UNRATED"];
 
@@ -99,13 +99,16 @@ function play(e) {
   } else if (e.type === "verify") {
     setActive("warden");
     const left = {};
-    for (const r of e.remaining) left[r.pkg] = (left[r.pkg] || 0) + 1;
+    for (const r of e.remaining) (left[r.pkg] = left[r.pkg] || new Set()).add(r.id);
     let k = 0, closed = 0;
     for (const m of monsters) {
       if (m.dead) continue;
-      const n = left[m.pkg] || 0;
-      if (!n) { closed += m.n; m.n = 0; m.dead = true; m.dieAt = now + 300 + k * 160; k++; }
-      else { if (n < m.n) closed += m.n - n; if (n > m.n) { hud.found += n - m.n; m.max = Math.max(m.max, n); } m.n = n; m.hit = now; m.survived = true; }
+      const now_ = left[m.pkg] || new Set();
+      for (const id of m.ids) if (!now_.has(id)) closed++;
+      for (const id of now_) if (!m.ids.has(id)) hud.found++;
+      m.ids = now_; m.n = now_.size; m.max = Math.max(m.max, m.n);
+      if (!m.n) { m.dead = true; m.dieAt = now + 300 + k * 160; k++; }
+      else { m.hit = now; m.survived = true; }
     }
     hud.slain += closed;
     if (e.remaining.length) banner = { text: e.remaining.length + " SURVIVED", sub: "Warden sends them back to the Tactician", born: now, dur: 1800, c: "#ff8a3d" };
@@ -229,7 +232,7 @@ function drawMonster(m, t) {
   if (t < m.born) return;
   if (m.dropY < 0) { m.vy += .8; m.dropY = Math.min(0, m.dropY + m.vy); if (m.dropY === 0 && !m.landed) { m.landed = true; shake = Math.max(shake, 3); } }
   const sev = m.f.sev, c = SEV_COLOR[sev] || "#9a93c4";
-  const s = (SEV_SIZE[sev] || 1) * (0.8 + Math.min(0.7, Math.log2(1 + m.max) * 0.16));
+  const s = (SEV_SIZE[sev] || 1) * (0.8 + Math.min(0.45, Math.log2(1 + m.max) * 0.12));
   let x = m.x, y = m.y + m.dropY;
   if (m.dead && t > m.dieAt) {
     if (!m.boomed) {
