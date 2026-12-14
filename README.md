@@ -8,7 +8,7 @@ Each agent is a character in a pixel dungeon. Each vulnerable package is a monst
 
 **Play it:** https://alenza.dev/patch-guild/
 
-![Patch Guild battle: 70 advisories found in a Node app](docs/media/battle.png)
+![Patch Guild raid on a Node app: the Warden sends survivors back, then the patch verifies clean](docs/media/raid.gif)
 
 ## Why
 
@@ -17,6 +17,8 @@ Most small teams and student projects never run a dependency audit. When they do
 On the bundled Node demo (an Express shop API with eight pinned packages), the first plan leaves 4 advisories open on the patched versions. The Warden catches them, the Tactician raises those versions, and round 2 verifies clean: 70 advisories closed, 81 real tool calls.
 
 ![The Warden sends 4 surviving advisories back](docs/media/survived.png)
+
+![66 advisories found in the Node demo](docs/media/battle.png)
 
 ## The party
 

@@ -70,8 +70,10 @@ function logLine(html, cls = "") {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const tag = (k) => '<em style="color:' + COLORS[k] + '">' + AGENTS[k].name + "</em>";
 
+const filmMarks = [];
 function play(e) {
   const now = performance.now();
+  if (FILM) filmMarks.push([Math.round(now), e.type, e.agent || e.from || "", e.type === "verify" ? e.remaining.length : e.type === "findings" ? e.findings.length : ""]);
   if (e.type === "say") {
     const h = heroes[e.agent]; setActive(e.agent);
     h.bubble = e.msg; h.bubbleUntil = now + 2600 / SPEED; h.act = now;
@@ -329,7 +331,7 @@ function frame(t) {
   $("#h-tools").textContent = hud.tools; $("#h-found").textContent = hud.found; $("#h-slain").textContent = hud.slain; $("#h-round").textContent = hud.round;
   if (!FILM) requestAnimationFrame(frame);
 }
-if (FILM) { window.__step = (ms) => { vt += ms; frame(vt); return queue.length; }; window.__idle = () => !running && !queue.length; }
+if (FILM) { window.__step = (ms) => { vt += ms; frame(vt); return queue.length; }; window.__idle = () => !running && !queue.length; window.__marks = filmMarks; window.__sprite = (k) => { ctx.clearRect(0, 0, W, H); const h = heroes[k]; h.flash = -99999; drawHero(k, h, 0); return cv.toDataURL(); }; }
 else requestAnimationFrame(frame);
 
 // ---------------- running a raid ----------------
