@@ -6,7 +6,7 @@ Paste a `package.json` or `requirements.txt`, or point at a public GitHub repo. 
 
 Each agent is a character in a pixel dungeon. Each vulnerable package is a monster with an HP bar equal to its open advisories. A monster only dies when the Warden has proven the new version clean.
 
-**Play it:** https://alenzacodes.github.io/patch-guild/
+**Play it:** https://alenza.dev/patch-guild/
 
 ![Patch Guild battle: 70 advisories found in a Node app](docs/media/battle.png)
 

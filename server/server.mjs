@@ -4,7 +4,7 @@
 import http from "node:http";
 
 const PORT = process.env.PORT || 8787;
-const ALLOW = (process.env.ALLOW_ORIGINS || "https://alenzacodes.github.io,http://localhost:8080").split(",");
+const ALLOW = (process.env.ALLOW_ORIGINS || "https://alenza.dev,http://alenza.dev,https://alenzacodes.github.io,http://localhost:8080,http://localhost:8461").split(",");
 const hits = new Map();
 
 function limited(ip) {
